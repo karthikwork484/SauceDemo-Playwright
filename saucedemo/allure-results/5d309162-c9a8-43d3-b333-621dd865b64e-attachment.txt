@@ -1,0 +1,6 @@
+TOKEN: 2e994cb0aa0600561bfc87be8a2f5aac86035ceb61847b0ab8b5feb923cf50a4
+Request Headers: {
+  authorization: 'Bearer 2e994cb0aa0600561bfc87be8a2f5aac86035ceb61847b0ab8b5feb923cf50a4'
+}
+STATUS: 401
+BODY: {"error":"Missing Authorization header."}

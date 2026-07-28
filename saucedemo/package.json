@@ -1,0 +1,29 @@
+{
+  "name": "saucedemo",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+     "test": "playwright test",
+    "test:headed": "playwright test --headed",
+    "test:chrome": "playwright test --project=chrome",
+    "test:firefox": "playwright test --project=firefox",
+    "test:login": "playwright test tests/LoginTest.spec.ts",
+    "test:purchase": "playwright test tests/PurchaseTest.spec.ts",
+    "report": "allure generate allure-results --clean -o allure-report && allure open allure-report",
+    "show-report": "playwright show-report",
+    "test:logingroup": "playwright test --grep SauceDemo Login Tests",
+    "test:logintag":"playwright test --grep '@login'",
+    "test:purchasegroup":"playwright test --grep SauceDemo Product Purchase",
+    "test:purchasetag":"playwright test --grep '@purchase'"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "devDependencies": {
+    "@playwright/test": "^1.62.0",
+    "@types/node": "^26.1.2",
+    "allure-playwright": "^3.10.2"
+  }
+}

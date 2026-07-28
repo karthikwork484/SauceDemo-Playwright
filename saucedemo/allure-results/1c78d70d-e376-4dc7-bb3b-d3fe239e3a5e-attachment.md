@@ -1,0 +1,87 @@
+# Instructions
+
+- Following Playwright test failed.
+- Explain why, be concise, respect Playwright best practices.
+- Provide a snippet of code with the fix, if possible.
+
+# Test info
+
+- Name: LoginTest.spec.ts >> SauceDemo Login Tests >> Valid user should login successfully
+- Location: tests\LoginTest.spec.ts:19:9
+
+# Error details
+
+```
+Error: expect(locator).toBeVisible() failed
+
+Locator: locator('div.app_logo')
+Expected: visible
+Timeout: 5000ms
+Error: element(s) not found
+
+Call log:
+  - Expect "toBeVisible" with timeout 5000ms
+  - waiting for locator('div.app_logo')
+
+```
+
+```yaml
+- text: Swag Labs
+- textbox "Username": standard_user
+- textbox "Password": secret_sauce
+- button "Login"
+- heading "Accepted usernames are:" [level=4]
+- text: standard_user locked_out_user problem_user performance_glitch_user error_user visual_user
+- heading "Password for all users:" [level=4]
+- text: secret_sauce
+```
+
+```
+Error: locator.click: Test ended.
+Call log:
+  - waiting for locator('input#login-button')
+    - locator resolved to <input type="submit" value="Login" id="login-button" name="login-button" data-test="login-button" class="submit-button btn_action"/>
+  - attempting click action
+    - waiting for element to be visible, enabled and stable
+
+```
+
+# Test source
+
+```ts
+  1  | import {expect, Locator, Page} from '@playwright/test'
+  2  | 
+  3  | 
+  4  | export class LoginPage{
+  5  | 
+  6  |     private readonly page:Page;
+  7  |     private readonly username:Locator;
+  8  |     private readonly password:Locator;
+  9  |     private readonly loginButton:Locator;
+  10 |     private readonly error:Locator;
+  11 | 
+  12 |     constructor(page:Page){
+  13 |         this.page=page;
+  14 |         this.username=page.locator('input#user-name');
+  15 |         this.password=page.locator('input#password');
+  16 |         this.loginButton=page.locator('input#login-button');
+  17 |         this.error=page.locator('h3[data-test="error"]');
+  18 |     }
+  19 | 
+  20 |     async performLogin(username:string,password:string){
+  21 |        await  this.username.fill(username);
+  22 |        await this.password.fill(password);
+> 23 |        await this.loginButton.click();
+     |                               ^ Error: locator.click: Test ended.
+  24 |         await this.page.waitForTimeout(3000);
+  25 |     }
+  26 | 
+  27 |     async errorChecking(errormsg:string){
+  28 | 
+  29 |         let text = await this.error.textContent();
+  30 |         expect(text).toContain(errormsg);
+  31 | 
+  32 |     }
+  33 | 
+  34 | }
+```
