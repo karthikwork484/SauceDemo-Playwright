@@ -200,7 +200,7 @@ POSTAL_CODE=600001
 
 ## Author
 
-**Karthick**
+**Karthik P**
 
 Senior Automation Testing Assignment
 
